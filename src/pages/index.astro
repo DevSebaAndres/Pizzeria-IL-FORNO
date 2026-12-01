@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Manifesto from '../components/Manifesto.astro';
 import OrderBanner from '../components/OrderBanner.astro';
+import VarietiesCarousel from '../components/VarietiesCarousel.astro';
 import Menu from '../components/Menu.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import Differentials from '../components/Differentials.astro';
@@ -24,12 +25,14 @@ import { seo } from '../data/business';
 
   <main id="main" class="bg-[#F2EEE9] text-[#161412]">
     <Manifesto />
+    <VarietiesCarousel />
     <Menu />
     <HowItWorks />
     <Differentials />
+    <ContactLocation />
     <CoverageCta />
     <FAQ />
-    <ContactLocation />
+    
   </main>
 
   <Footer />

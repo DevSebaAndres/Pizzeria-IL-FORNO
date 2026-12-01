@@ -5,10 +5,10 @@
 import { business, money, waLink } from '../data/business';
 const { fresh, bake } = business.menu;
 ---
-<section id="menu" aria-labelledby="menu-heading" class="relative bg-[#F2EEE9] py-20 lg:py-28 text-[#161412] border-t border-[#E2DDD5] overflow-hidden">
+<section id="menu" aria-labelledby="menu-heading" class="relative bg-[#F2EEE9] py-20 lg:py-28 text-[#161412] overflow-hidden">
   <!-- Fondo: horno de leña a su proporción natural (sin ampliar), anclado arriba y fundido hacia abajo.
        Velo claro suave + viñeta leve: se ve la foto sin perder legibilidad de la carta. -->
-  <span class="pointer-events-none select-none absolute inset-x-0 top-0 block [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_55%,transparent)]" aria-hidden="true">
+  <span class="pointer-events-none select-none absolute inset-x-0 top-0 block [mask-image:linear-gradient(to_bottom,transparent_0%,black_18%,black_58%,transparent_100%)]" aria-hidden="true">
     <img
       src={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/imagen-horno.webp`}
       alt=""
@@ -87,7 +87,10 @@ const { fresh, bake } = business.menu;
       </div>
 
       
-      <h2 id="menu-heading" class="font-display text-3xl sm:text-4xl lg:text-5xl uppercase tracking-wide text-[#161412] mt-2">
+      <h2
+        id="menu-heading"
+        class="mt-2 inline-flex items-center justify-center rounded-full bg-fire-red px-8 py-3.5 sm:px-12 sm:py-4 font-display text-2xl sm:text-4xl lg:text-5xl uppercase tracking-wide leading-tight text-white shadow-lg shadow-fire-red/25"
+      >
         Nuestra Carta y Promociones
       </h2>
 

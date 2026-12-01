@@ -1,7 +1,9 @@
 @import 'tailwindcss';
 @import '@fontsource/oleo-script/400.css';
+@import '@fontsource/montserrat/300.css';
 @import '@fontsource/montserrat/400.css';
 @import '@fontsource/montserrat/600.css';
+@import '@fontsource/montserrat/800.css';
 
 /*
   Tokens IL FORNO (reemplazan la paleta Pizzalicious).
@@ -51,7 +53,7 @@ html { background: var(--color-coal); color: var(--color-cream); font-family: va
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     main > section > div > *,
-    main section .grid > *,
+    main section:not([data-varieties-carousel]) .grid > *:not([data-slide]),
     main section ul.reveal-list > *,
     footer > div > * {
       animation: reveal-up linear both;

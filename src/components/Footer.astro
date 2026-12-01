@@ -3,10 +3,16 @@
 import { business, waLink } from '../data/business';
 const wa = waLink('Hola IL FORNO, quiero pedir pizza para esta noche');
 ---
-<footer class="relative bg-coal-2 text-cream border-t border-coal-3">
+<footer class="relative bg-coal-2 text-cream overflow-hidden">
+  <!-- Fade continuo superior: FAQ (#F2EEE9) → Footer oscuro (#141110) -->
+  <span
+    class="pointer-events-none absolute inset-x-0 top-0 z-10 h-28 sm:h-36 block [background-image:linear-gradient(to_bottom,#F2EEE9_0%,rgba(242,238,233,0.82)_22%,rgba(242,238,233,0.42)_52%,rgba(242,238,233,0.12)_78%,transparent_100%)]"
+    aria-hidden="true"
+  ></span>
+
   <!-- Bloque superior de cierre de conversión (Paso 11) -->
-  <div class="border-b border-coal-3 bg-gradient-to-b from-coal to-coal-2 py-16 lg:py-20">
-    <div class="mx-auto max-w-[1280px] px-6 lg:px-12 text-center">
+  <div class="relative border-b border-coal-3 bg-gradient-to-b from-coal to-coal-2 pt-28 pb-16 lg:pt-36 lg:pb-20">
+    <div class="relative z-20 mx-auto max-w-[1280px] px-6 lg:px-12 text-center">
       <p class="font-sans text-xs font-bold uppercase tracking-[0.25em] text-fire-orange">
         Horno encendido
       </p>

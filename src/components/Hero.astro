@@ -6,8 +6,8 @@
     2. Menú
     3. Cómo funciona
     4. Por qué elegirnos
-    5. Preguntas frecuentes
-    6. Contacto
+    5. Contacto
+    6. Preguntas Frecuentes
     7. Botón CTA: "Quiero hacer mi pedido"
   Diseño responsivo sin desbordamientos ni colisiones.
 */
@@ -19,8 +19,8 @@ const nav = [
   { label: 'Menú', href: '#menu' },
   { label: 'Cómo funciona', href: '#como-funciona' },
   { label: 'Por qué elegirnos', href: '#diferenciales' },
-  { label: 'Preguntas frecuentes', href: '#faq' },
   { label: 'Contacto', href: '#contacto' },
+  { label: 'Preguntas frecuentes', href: '#faq' },
 ];
 const wa = waLink('Hola IL FORNO, quiero hacer mi pedido.');
 const info = [
@@ -258,10 +258,7 @@ const info = [
 
       <!-- Bloque de contenido editorial y conversión -->
       <div class="my-auto max-w-[720px] pb-24 pt-12 lg:mt-[180px] lg:pb-0">
-        <div class="inline-flex items-center gap-2 rounded-full border border-fire-orange/40 bg-coal/80 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-fire-orange backdrop-blur-sm">
-          <span class="inline-block h-2 w-2 rounded-full bg-fire-orange animate-pulse" aria-hidden="true"></span>
-          Horno a leña · Sabor artesanal
-        </div>
+        
 
         <h1 class="mt-4 font-display text-[clamp(2.5rem,5.5vw,4.5rem)] uppercase leading-[0.98] text-cream">
           Pizzas recién salidas del horno <span class="block text-xl sm:text-2xl lg:text-3xl font-sans font-bold tracking-normal text-fire-orange mt-2">en San Miguel de Tucumán</span>
@@ -292,7 +289,12 @@ const info = [
   </div>
 
   <!-- Banda inferior de datos rápidos (Pill horizontal con ilustraciones artesanales) -->
-  <div class="relative w-full bg-fire-red px-6 py-8 lg:h-[220px] lg:px-[60px] xl:px-[100px] 2xl:px-[140px] lg:py-0 overflow-hidden">
+  <div class="relative w-full bg-fire-red px-6 pt-8 pb-14 lg:h-[245px] lg:px-[60px] xl:px-[100px] 2xl:px-[140px] lg:py-0 overflow-hidden">
+    <!-- Fade continuo inferior: funde el rojo de la banda hacia el #F2EEE9 de Manifesto -->
+    <span
+      class="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-20 lg:h-28 block [background-image:linear-gradient(to_bottom,transparent_0%,rgba(242,238,233,0.18)_35%,rgba(242,238,233,0.62)_70%,#F2EEE9_100%)]"
+      aria-hidden="true"
+    ></span>
     <!-- Ilustración 1: Corona hand-drawn a la izquierda (fiel a la captura del diseño) -->
     <div class="hidden lg:flex items-center justify-center absolute left-4 xl:left-8 2xl:left-14 top-1/2 lg:top-[50px] text-ember pointer-events-none select-none z-10" aria-hidden="true">
       <svg class="w-16 h-16 xl:w-20 xl:h-20 drop-shadow-[0_2px_8px_rgba(0,0,0,0.3)] transform -rotate-12 opacity-90" viewBox="0 0 80 75" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">

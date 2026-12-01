@@ -1,0 +1,414 @@
+---
+// src/components/VarietiesCarousel.astro — Carrusel "Nuestras Variedades" (plato cenital + banda blanca + detalle + miniaturas)
+// Todos los slides se renderizan en el HTML (indexable, accesible); el JS alterna el slide activo.
+import { waLink } from '../data/business';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const varieties = [
+  {
+    id: 1,
+    eyebrow: '#1 Más pedida',
+    line1: 'Pizza',
+    line2: 'Napolitana',
+    short: 'Napolitana',
+    description:
+      'Masa artesanal al horno de barro con base de salsa de tomate, abundante muzzarella fundida, rodajas de tomate fresco, aceitunas verdes y un toque de orégano.',
+    alt: 'Porción de pizza Napolitana con tomate fresco y aceitunas verdes sobre un plato blanco',
+  },
+  {
+    id: 2,
+    eyebrow: '#2 Especial de la casa',
+    line1: 'Muzzarella',
+    line2: 'al Pesto',
+    short: 'Muzzarella al Pesto',
+    description:
+      'Clásica base de tomate y muzzarella derretida y gratinada, coronada con orégano aromático y copetes de pesto casero de albahaca.',
+    alt: 'Porción de pizza de muzzarella con copetes de pesto casero sobre un plato blanco',
+  },
+  {
+    id: 3,
+    eyebrow: '#3 Clásica del horno',
+    line1: 'Muzzarella',
+    line2: 'Tradicional',
+    short: 'Muzzarella Tradicional',
+    description:
+      'La infaltable de la casa: masa crocante cubierta con abundante muzzarella, pinceladas de salsa de tomate condimentada, orégano y aceitunas verdes enteras.',
+    alt: 'Porción de pizza de muzzarella tradicional con salsa de tomate y aceitunas verdes sobre un plato blanco',
+  },
+  {
+    id: 4,
+    eyebrow: '#4 Gourmet',
+    line1: 'Rúcula y',
+    line2: 'Jamón Crudo',
+    short: 'Rúcula y Jamón Crudo',
+    description:
+      'Base tibia de tomate y muzzarella fundida, terminada en frío con un colchón de rúcula fresca y finas fetas de jamón crudo estacionado.',
+    alt: 'Porción de pizza con rúcula fresca y fetas de jamón crudo sobre un plato blanco',
+  },
+  {
+    id: 5,
+    eyebrow: '#5 Sabor intenso',
+    line1: 'Anchoas y',
+    line2: 'Alcaparras',
+    short: 'Anchoas y Alcaparras',
+    description:
+      'Sabor intenso de inspiración siciliana sobre base de tomate y muzzarella, con filetes de anchoas, alcaparras y orégano tostado al horno.',
+    alt: 'Porción de pizza con filetes de anchoas y alcaparras sobre un plato blanco',
+  },
+].map((v) => ({
+  ...v,
+  img: `${base}/variedad-${v.id}.webp`,
+  thumb: `${base}/variedad-${v.id}-thumb.webp`,
+  wa: waLink(`Hola IL FORNO, quiero pedir la pizza ${v.short}`),
+}));
+---
+<section
+  id="variedades"
+  aria-roledescription="carrusel"
+  aria-labelledby="variedades-heading"
+  class="relative overflow-hidden bg-coal text-cream pt-32 pb-36 lg:pt-40 lg:pb-44"
+  data-varieties-carousel
+>
+  <!-- Resplandor cálido de fondo (brasas) -->
+  <span class="pointer-events-none absolute inset-0 block [background-image:radial-gradient(ellipse_at_28%_45%,rgba(179,38,30,0.28),transparent_60%),radial-gradient(ellipse_at_85%_85%,rgba(242,106,27,0.12),transparent_55%)]" aria-hidden="true"></span>
+
+  <!-- Fade continuo superior: Manifesto (#F2EEE9) → Carrusel oscuro (#141110) -->
+  <span
+    class="pointer-events-none absolute inset-x-0 top-0 z-[5] h-28 sm:h-36 block [background-image:linear-gradient(to_bottom,#F2EEE9_0%,rgba(242,238,233,0.82)_22%,rgba(242,238,233,0.42)_52%,rgba(242,238,233,0.12)_78%,transparent_100%)]"
+    aria-hidden="true"
+  ></span>
+
+  <!-- Fade continuo inferior: Carrusel oscuro (#141110) → Menú (#F2EEE9 + horno) -->
+  <span
+    class="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-32 sm:h-44 block [background-image:linear-gradient(to_bottom,transparent_0%,rgba(242,238,233,0.12)_22%,rgba(242,238,233,0.44)_52%,rgba(242,238,233,0.82)_78%,#F2EEE9_100%)]"
+    aria-hidden="true"
+  ></span>
+
+  <div class="relative z-10 mx-auto max-w-[1280px] px-6 lg:px-12">
+    <!-- Encabezado -->
+    <div class="text-center max-w-2xl mx-auto">
+      <p class="font-sans text-xs font-bold uppercase tracking-[0.25em] text-fire-orange">Del horno a tu mesa</p>
+      <h2 id="variedades-heading" class="font-display text-3xl sm:text-4xl lg:text-5xl uppercase tracking-wide text-cream mt-2">
+        Nuestras Variedades
+      </h2>
+      <p class="mt-4 text-base sm:text-lg text-ash">
+        Cinco sabores que salen todos los días de nuestro horno de barro. Elegí el tuyo.
+      </p>
+    </div>
+
+    <!-- Escenario + navegación en una sola grilla responsiva:
+         Mobile:  1) Plato -> 2) Flechas y miniaturas -> 3) Título -> 4) Tarjeta de detalle
+         Desktop: Fila 1: Plato | Título | Tarjeta de detalle — Fila 2: Flechas y miniaturas -->
+    <div class="relative mt-10 lg:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-y-6 lg:gap-y-12 lg:gap-x-8 items-center">
+      <!-- Banda / rastro curvo blanco (inspirado en el arco orbital de la referencia) -->
+      <svg
+        data-trail
+        class="vc-trail pointer-events-none absolute left-[4%] sm:left-[8%] lg:left-[10%] -top-6 sm:-top-8 lg:-top-16 z-0 w-[96%] lg:w-[78%] h-[250px] sm:h-[320px] lg:h-[420px]"
+        viewBox="0 0 900 420"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="vc-trail-white" x1="0%" y1="85%" x2="100%" y2="10%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.25" />
+            <stop offset="45%" stop-color="#ffffff" stop-opacity="0.95" />
+            <stop offset="85%" stop-color="#ffffff" stop-opacity="0.85" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.55" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M 85 330 C 375 348, 650 225, 838 34 Q 856 12, 822 8 C 618 118, 372 195, 118 214 Z"
+          fill="url(#vc-trail-white)"
+        />
+      </svg>
+
+      <!-- 1. Plato circular con órbita lateral izquierda (nunca se superpone al título) -->
+      <div class="relative z-10 order-1 lg:order-1 lg:col-span-4 justify-self-center lg:justify-self-start shrink-0 w-[230px] h-[230px] sm:w-[290px] sm:h-[290px] lg:w-[270px] lg:h-[270px] xl:w-[330px] xl:h-[330px] grid">
+        {varieties.map((v, i) => (
+          <div
+            data-slide={i}
+            data-plate
+            data-active={i === 0 ? 'true' : 'false'}
+            data-pos={i === 0 ? 'center' : 'bottom'}
+            class="vc-plate rounded-full overflow-hidden drop-shadow-[0_24px_40px_rgba(0,0,0,0.55)]"
+            aria-hidden={i === 0 ? 'false' : 'true'}
+          >
+            <img
+              src={v.img}
+              alt={v.alt}
+              width="720"
+              height="720"
+              loading={i === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              class="h-full w-full object-cover scale-[1.04]"
+            />
+          </div>
+        ))}
+      </div>
+
+      <!-- 2 (mobile) / 4 (desktop). Navegación: flechas + miniaturas justo debajo del plato en mobile -->
+      <div class="relative z-10 order-2 lg:order-4 lg:col-span-12 w-full flex items-center justify-center gap-2 sm:gap-6">
+        <button
+          type="button"
+          data-prev
+          aria-label="Variedad anterior"
+          class="h-10 w-10 sm:h-11 sm:w-11 shrink-0 rounded-full border border-coal-3 bg-coal-2 text-cream flex items-center justify-center transition-all hover:border-fire-red hover:bg-fire-red active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fire-orange"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+        </button>
+
+        <div
+          data-tablist
+          class="flex items-start gap-2.5 sm:gap-5 overflow-x-auto py-2 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          role="tablist"
+          aria-label="Elegir variedad"
+        >
+          {varieties.map((v, i) => (
+            <button
+              type="button"
+              role="tab"
+              data-thumb={i}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              aria-label={v.short}
+              class="group flex w-16 sm:w-24 shrink-0 flex-col items-center gap-1.5 sm:gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fire-orange rounded-xl"
+            >
+              <span class="block h-13 w-13 sm:h-20 sm:w-20 rounded-full overflow-hidden ring-2 ring-transparent ring-offset-2 ring-offset-coal opacity-60 transition-all duration-300 group-hover:opacity-100 group-aria-selected:opacity-100 group-aria-selected:ring-fire-red group-aria-selected:scale-105">
+                <img src={v.thumb} alt="" width="160" height="160" loading="lazy" decoding="async" class="h-full w-full object-cover scale-[1.04]" />
+              </span>
+              <span class="text-[10px] sm:text-xs font-semibold leading-tight text-center text-ash group-aria-selected:text-cream transition-colors">
+                {v.short}
+              </span>
+            </button>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          data-next
+          aria-label="Variedad siguiente"
+          class="h-10 w-10 sm:h-11 sm:w-11 shrink-0 rounded-full border border-coal-3 bg-coal-2 text-cream flex items-center justify-center transition-all hover:border-fire-red hover:bg-fire-red active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fire-orange"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+        </button>
+      </div>
+
+      <!-- 3 (mobile) / 2 (desktop). Título con fade secuencial limpio -->
+      <div class="relative z-10 order-3 lg:order-2 lg:col-span-4 grid text-center lg:text-left w-full min-w-0">
+        {varieties.map((v, i) => (
+          <div
+            data-slide={i}
+            data-fade
+            data-active={i === 0 ? 'true' : 'false'}
+            class="vc-fade min-w-0"
+            aria-hidden={i === 0 ? 'false' : 'true'}
+          >
+            <p class="font-sans text-xs font-bold uppercase tracking-[0.2em] text-fire-orange [text-shadow:0_2px_10px_rgba(20,17,16,0.75)]">
+              {v.eyebrow}
+            </p>
+            <h3 class="mt-2 sm:mt-3 font-sans uppercase leading-[1.05] text-3xl sm:text-5xl lg:text-4xl xl:text-5xl text-white break-words [text-shadow:0_3px_18px_rgba(20,17,16,0.65)]">
+              <span class="block font-light">{v.line1}</span>
+              <span class="block font-extrabold">{v.line2}</span>
+            </h3>
+          </div>
+        ))}
+      </div>
+
+      <!-- 4 (mobile) / 3 (desktop). Tarjeta de detalle con fade secuencial limpio -->
+      <div class="relative z-10 order-4 lg:order-3 lg:col-span-4 min-w-0">
+        <div class="rounded-3xl border border-coal-3 bg-coal-2/88 backdrop-blur-sm p-6 sm:p-8 shadow-2xl">
+          <div class="grid" aria-live="polite">
+            {varieties.map((v, i) => (
+              <div
+                data-slide={i}
+                data-fade
+                data-active={i === 0 ? 'true' : 'false'}
+                class="vc-fade flex flex-col"
+                aria-hidden={i === 0 ? 'false' : 'true'}
+              >
+                <span class="text-xs font-bold uppercase tracking-wider text-fire-orange">Ingredientes</span>
+                <h4 class="font-display text-2xl uppercase text-cream mt-2">{v.short}</h4>
+                <p class="mt-3 text-sm sm:text-base text-ash leading-relaxed">{v.description}</p>
+                <a
+                  href={v.wa}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  tabindex={i === 0 ? undefined : -1}
+                  class="mt-6 inline-flex h-[50px] items-center justify-center rounded-full bg-fire-red px-6 text-xs sm:text-sm font-bold uppercase tracking-wider text-white shadow-md shadow-fire-red/30 transition-all hover:bg-[#8F1D1D] hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fire-orange"
+                  data-wa
+                >
+                  Pedir por WhatsApp
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Carrusel ligero sin dependencias: órbita suave del plato + fade secuencial de textos + barrido del halo blanco.
+  document.querySelectorAll<HTMLElement>('[data-varieties-carousel]').forEach((root) => {
+    const plates = Array.from(root.querySelectorAll<HTMLElement>('[data-plate]'));
+    const fades = Array.from(root.querySelectorAll<HTMLElement>('[data-fade]'));
+    const thumbs = Array.from(root.querySelectorAll<HTMLElement>('[data-thumb]'));
+    const tablist = root.querySelector<HTMLElement>('[data-tablist]');
+    const links = Array.from(root.querySelectorAll<HTMLElement>('[data-wa]'));
+    const trail = root.querySelector<SVGElement>('[data-trail]');
+    const total = thumbs.length;
+    let current = 0;
+
+    const go = (n: number, dir?: number) => {
+      const next = (n + total) % total;
+      if (next === current) return;
+
+      const d = dir ?? (next > current ? 1 : -1);
+      const entering = d > 0 ? 'bottom' : 'top';
+      const leaving = d > 0 ? 'top' : 'bottom';
+
+      plates.forEach((el) => {
+        const idx = Number(el.dataset.slide);
+        if (idx === next) {
+          el.style.transition = 'none';
+          el.dataset.active = 'false';
+          el.dataset.pos = entering;
+          void el.offsetWidth;
+          el.style.transition = '';
+          el.dataset.active = 'true';
+          el.dataset.pos = 'center';
+          el.setAttribute('aria-hidden', 'false');
+        } else if (idx === current) {
+          el.dataset.active = 'false';
+          el.dataset.pos = leaving;
+          el.setAttribute('aria-hidden', 'true');
+        } else {
+          el.dataset.active = 'false';
+          el.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      fades.forEach((el) => {
+        const active = Number(el.dataset.slide) === next;
+        el.dataset.active = String(active);
+        el.setAttribute('aria-hidden', String(!active));
+      });
+
+      current = next;
+
+      if (trail) {
+        trail.classList.remove('vc-trail-fwd', 'vc-trail-back');
+        void trail.getBoundingClientRect();
+        trail.classList.add(d > 0 ? 'vc-trail-fwd' : 'vc-trail-back');
+      }
+
+      thumbs.forEach((el, i) => el.setAttribute('aria-selected', String(i === current)));
+      const activeThumb = thumbs[current];
+      if (tablist && activeThumb) {
+        tablist.scrollTo({
+          left: activeThumb.offsetLeft - (tablist.clientWidth - activeThumb.clientWidth) / 2,
+          behavior: 'smooth',
+        });
+      }
+      links.forEach((el, i) => (i === current ? el.removeAttribute('tabindex') : el.setAttribute('tabindex', '-1')));
+    };
+
+    root.querySelector('[data-prev]')?.addEventListener('click', () => go(current - 1, -1));
+    root.querySelector('[data-next]')?.addEventListener('click', () => go(current + 1, 1));
+    thumbs.forEach((el, i) => el.addEventListener('click', () => go(i)));
+
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') go(current - 1, -1);
+      if (e.key === 'ArrowRight') go(current + 1, 1);
+    });
+
+    let startX = 0;
+    root.addEventListener('pointerdown', (e) => (startX = e.clientX));
+    root.addEventListener('pointerup', (e) => {
+      const dx = e.clientX - startX;
+      if (e.pointerType === 'touch' && Math.abs(dx) > 50) go(current + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    });
+  });
+</script>
+
+<style>
+  /* Fade secuencial puro para títulos y tarjeta: el saliente desaparece (180ms) antes de que entre el nuevo */
+  .vc-fade {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 180ms ease-out, visibility 0s linear 180ms;
+  }
+  .vc-fade[data-active='true'] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 260ms ease-out 180ms, visibility 0s linear 180ms;
+  }
+
+  /* Órbita del plato por el flanco izquierdo (nunca invade la columna del título) */
+  .vc-plate {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    will-change: transform, opacity;
+    transition:
+      transform 560ms cubic-bezier(0.22, 0.85, 0.32, 1),
+      opacity 360ms ease-out,
+      visibility 0s linear 400ms;
+  }
+  .vc-plate[data-pos='top'] {
+    transform: translate(-72px, -68px) rotate(32deg) scale(0.8);
+  }
+  .vc-plate[data-pos='bottom'] {
+    transform: translate(-72px, 68px) rotate(-32deg) scale(0.8);
+  }
+  .vc-plate[data-active='true'] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    transition:
+      transform 560ms cubic-bezier(0.22, 0.85, 0.32, 1),
+      opacity 420ms ease-out,
+      visibility 0s linear 0s;
+  }
+
+  /* Banda / rastro curvo blanco estilo dish-orbit */
+  .vc-trail {
+    opacity: 0.2;
+    transform-origin: 20% 70%;
+    filter: drop-shadow(0 0 24px rgba(255, 255, 255, 0.14));
+  }
+  .vc-trail-fwd {
+    animation: vc-sweep-fwd 780ms cubic-bezier(0.22, 0.85, 0.32, 1) both;
+  }
+  .vc-trail-back {
+    animation: vc-sweep-back 780ms cubic-bezier(0.22, 0.85, 0.32, 1) both;
+  }
+  @keyframes vc-sweep-fwd {
+    0%   { opacity: 0.42; clip-path: inset(0 100% 0 0); transform: translateX(-6%) rotate(4deg) scale(0.96); }
+    45%  { opacity: 0.36; }
+    100% { opacity: 0.2;  clip-path: inset(0 0 0 0);   transform: translateX(0) rotate(0deg) scale(1); }
+  }
+  @keyframes vc-sweep-back {
+    0%   { opacity: 0.42; clip-path: inset(0 0 0 100%); transform: translateX(6%) rotate(-4deg) scale(0.96); }
+    45%  { opacity: 0.36; }
+    100% { opacity: 0.2;  clip-path: inset(0 0 0 0);    transform: translateX(0) rotate(0deg) scale(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vc-fade,
+    .vc-plate {
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+    }
+    .vc-trail-fwd,
+    .vc-trail-back {
+      animation: none;
+    }
+  }
+</style>
